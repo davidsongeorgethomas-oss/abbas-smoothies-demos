@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16120e;
+  --color-cream: #fff6e6;
+  --color-vanilla: #fff3d6;
+  --color-mango: #ffb21a;
+  --color-mango-deep: #f08a00;
+  --color-dragon: #c70f6c;
+  --color-straw: #e3263c;
+  --color-pista: #9cc65a;
+  --color-pista-deep: #5f8a22;
+  --color-choc: #2b1710;
+  --color-gold: #e8a64a;
+  --font-display: var(--font-lilita), "Arial Black", sans-serif;
+  --font-sans: var(--font-dm), system-ui, sans-serif;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+/* Chunky sticker-style outline text */
+.text-stroke {
+  -webkit-text-stroke: 2px var(--color-ink);
+  paint-order: stroke fill;
+}
+.text-outline {
+  color: transparent !important;
+  -webkit-text-stroke: 2.5px var(--color-dragon);
+}
+
+.sticker {
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 12px 28px -14px rgba(22, 18, 14, 0.45);
+}
+.sticker-sm {
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 0 6px 14px -8px rgba(22, 18, 14, 0.4);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 8px 18px -10px rgba(22, 18, 14, 0.45);
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.18s var(--ease-pop),
+    box-shadow 0.18s var(--ease-pop);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px rgba(22, 18, 14, 0.5);
+}
+.btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px -6px rgba(22, 18, 14, 0.45);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-dragon);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* Grain overlay for warmth */
+@media (min-width: 768px) {
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.wobble {
+  animation: wobble 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+/* Colour chooser palettes (owner demo). Tailwind utilities read these tokens. */
+html[data-palette="diner"] { --color-cream: #f6ecd8; --color-vanilla: #f1e2c4; --color-mango: #e8b23a; --color-mango-deep: #c98a1e; --color-dragon: #c4453a; --color-straw: #c4453a; --color-pista: #8fae9b; --color-pista-deep: #4f7563; --color-gold: #d9a441; }
+html[data-palette="sunset"] { --color-cream: #f3e6cf; --color-vanilla: #eddcbd; --color-mango: #e5a04a; --color-mango-deep: #c27a2c; --color-dragon: #b5562f; --color-straw: #b5562f; --color-pista: #a3a35a; --color-pista-deep: #6b6b2e; --color-choc: #3b2416; --color-gold: #d08a62; }
+html[data-palette="teal"] { --color-cream: #f2efe6; --color-vanilla: #e9e5d6; --color-mango: #f0b65e; --color-mango-deep: #d48f2e; --color-dragon: #2f7f78; --color-straw: #2f7f78; --color-pista: #7fb8ae; --color-pista-deep: #3f7d73; --color-gold: #e2a650; }
+html[data-palette="sage"] { --color-cream: #f4efe4; --color-vanilla: #ece5d4; --color-mango: #c9b26a; --color-mango-deep: #9c8540; --color-dragon: #b0595c; --color-straw: #b0595c; --color-pista: #b9c49a; --color-pista-deep: #6c7a4a; --color-gold: #d9b98a; }
+html[data-palette="night"] { --color-ink: #fff6e6; --color-cream: #16120e; --color-vanilla: #201a14; --color-choc: #0c0907; --color-mango: #ffb21a; --color-dragon: #ff4f9a; --color-straw: #ff5a6a; }
+html[data-palette="plum"] { --color-ink: #f8ecdf; --color-cream: #2a1830; --color-vanilla: #34203b; --color-choc: #1a0e1e; --color-mango: #e8a64a; --color-mango-deep: #c98330; --color-dragon: #e86a9a; --color-straw: #e86a9a; --color-gold: #e8a64a; }
+
+@keyframes ccIn { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #colour-panel { animation: none !important; } }
+
+/* Dark palettes: sections that were already dark or brightly coloured keep
+   their original ink/cream pairing so text stays readable. */
+html:is([data-palette="night"], [data-palette="plum"]) :is(.bg-ink, .bg-choc, .bg-mango, .bg-pista, .bg-dragon, .bg-straw, footer, #croffles, #top, [class*="bg-ink/"]) {
+  --color-ink: #16120e;
+  --color-cream: #fff6e6;
+  --color-vanilla: #fff3d6;
+}
+html[data-palette="night"] :is(.bg-choc, footer, .bg-ink) { --color-choc: #0c0907; }
+html[data-palette="plum"] :is(.bg-choc, footer, .bg-ink) { --color-choc: #1a0e1e; }
+html[data-palette="night"] :is(.bg-ink, footer) { --color-ink: #0c0907; }
+html[data-palette="plum"] :is(.bg-ink, footer) { --color-ink: #1a0e1e; }
+/* Shakes drips match the section above, whatever the palette. */
+html { --page-vanilla: var(--color-vanilla); }
+.drips-svg :is(rect, circle) { fill: var(--page-vanilla); }
+/* Text that inherits its colour (no text-* class) must pick up the restored ink.
+   Zero specificity inside the utilities layer, so text-* classes still win. */
+@layer utilities {
+  :where(html[data-palette="night"], html[data-palette="plum"]) :where(.bg-mango, .bg-pista, .bg-dragon, .bg-straw, #croffles, #top, #visit) {
+    color: var(--color-ink);
+  }
+}
+
+/* Browser surfaces in the brand colours (impeccable craft floor). */
+::selection { background: var(--color-mango); color: #16120e; }
+html { scrollbar-color: var(--color-dragon) var(--color-cream); caret-color: var(--color-dragon); accent-color: var(--color-dragon); }
+/* Hover lift only where hover really exists, so it never sticks after a tap (Emil). */
+@media (hover: none) {
+  .btn:hover { transform: none; box-shadow: 0 8px 18px -10px rgba(22, 18, 14, 0.45); }
+  .btn:active { transform: scale(0.97); }
+}

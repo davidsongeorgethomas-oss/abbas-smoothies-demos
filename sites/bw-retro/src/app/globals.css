@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  /* Black & white retro: newsprint paper and ink. Product photos are the only colour. */
+  --color-ink: #121110;
+  --color-cream: #f4f1ea;
+  --color-vanilla: #ebe6db;
+  --color-mango: #e4ded1;
+  --color-mango-deep: #4a4640;
+  --color-dragon: #121110;
+  --color-straw: #121110;
+  --color-pista: #e4ded1;
+  --color-pista-deep: #4a4640;
+  --color-choc: #121110;
+  --color-gold: #d6cfbf;
+  --color-rule: #121110;
+  --font-display: var(--font-lilita), Georgia, serif;
+  --font-sans: var(--font-dm), Arial, sans-serif;
+  --ease-pop: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+/* Small caps-style labels, like a printed menu */
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  paint-order: stroke fill;
+}
+.text-outline {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+/* Printed-card look: a thin ink rule, tight corners, no drop shadow. */
+.sticker,
+.sticker-sm {
+  border: 1.5px solid var(--color-ink);
+  box-shadow: none;
+  border-radius: 6px !important;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 4px;
+  padding: 0.85rem 1.3rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+  transition:
+    background-color 0.18s var(--ease-pop),
+    color 0.18s var(--ease-pop),
+    transform 0.12s var(--ease-pop);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background-color: var(--color-ink) !important;
+    color: var(--color-cream) !important;
+  }
+}
+
+/* Thin double rule, like a newspaper column break */
+.rule-double {
+  border-top: 3px double var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* Grain overlay for warmth */
+@media (min-width: 768px) {
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.wobble {
+  animation: none;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+.pulse-dot {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+.pattern {
+  background-image: url("/media/cut/pattern.webp");
+  background-size: 900px auto;
+  background-repeat: repeat;
+}
+
+/* Colour chooser palettes (owner demo). Tailwind utilities read these tokens. */
+html[data-palette="sepia"] { --color-ink: #3a2a1e; --color-cream: #f1e4cc; --color-vanilla: #e8d8b9; --color-mango: #e2cfaa; --color-mango-deep: #6b5440; --color-dragon: #3a2a1e; --color-straw: #3a2a1e; --color-pista: #e2cfaa; --color-pista-deep: #6b5440; --color-choc: #3a2a1e; --color-gold: #d3bd93; --color-rule: #3a2a1e; }
+html[data-palette="red"] { --color-dragon: #b3261e; --color-straw: #b3261e; --color-gold: #e3c9b9; }
+html[data-palette="navy"] { --color-ink: #1d2b4a; --color-cream: #eee9dd; --color-vanilla: #e3ddcd; --color-mango: #dcd5c3; --color-mango-deep: #46526b; --color-dragon: #1d2b4a; --color-straw: #1d2b4a; --color-pista: #dcd5c3; --color-pista-deep: #46526b; --color-choc: #1d2b4a; --color-gold: #cbc3ae; --color-rule: #1d2b4a; }
+html[data-palette="olive"] { --color-ink: #2c3824; --color-cream: #efe9d4; --color-vanilla: #e5dec4; --color-mango: #ddd5b8; --color-mango-deep: #55613f; --color-dragon: #2c3824; --color-straw: #2c3824; --color-pista: #ddd5b8; --color-pista-deep: #55613f; --color-choc: #2c3824; --color-gold: #cfc59f; --color-rule: #2c3824; }
+html[data-palette="noir"] { --color-ink: #f1ece2; --color-cream: #141312; --color-vanilla: #1c1b19; --color-mango: #262420; --color-mango-deep: #b9b1a3; --color-dragon: #f1ece2; --color-straw: #f1ece2; --color-pista: #262420; --color-pista-deep: #b9b1a3; --color-choc: #f1ece2; --color-gold: #3a362f; --color-rule: #f1ece2; }
+html[data-palette="midnight"] { --color-ink: #ece4d2; --color-cream: #121a2b; --color-vanilla: #182238; --color-mango: #1f2b45; --color-mango-deep: #b3b9c6; --color-dragon: #e8b23a; --color-straw: #e8b23a; --color-pista: #1f2b45; --color-pista-deep: #b3b9c6; --color-choc: #ece4d2; --color-gold: #2c3a58; --color-rule: #ece4d2; }
+
+@keyframes ccIn { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #colour-panel { animation: none !important; } }
+
+/* Dark palettes: invert the doodle pattern so the hero goes dark too. */
+html:is([data-palette="noir"], [data-palette="midnight"]) .pattern { filter: invert(1); opacity: 0.16; }
+html[data-palette="noir"] footer { --color-ink: #0b0a09; --color-cream: #f1ece2; --color-vanilla: #1c1b19; }
+html[data-palette="midnight"] footer { --color-ink: #0b1120; --color-cream: #ece4d2; --color-vanilla: #182238; }
+
+/* Browser surfaces in the brand colours (impeccable craft floor). */
+::selection { background: var(--color-ink); color: var(--color-cream); }
+html { scrollbar-color: var(--color-ink) var(--color-cream); caret-color: var(--color-ink); accent-color: var(--color-ink); }
